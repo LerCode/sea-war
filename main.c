@@ -1,18 +1,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#include <bool.h>
+#include <stdbool.h>
 
 typedef enum
 {
-	EMPTY,
+	two_players,
+	bot
+} game_mode;
+
+typedef enum
+{
+	SEA,
 	SKELETON,
 	MISS,
 	CARRIER,
 	BATTLESHIP,
 	CRUISER,
-	DESTROYER,
-} square_types;
+	DESTROYER
+} square_type;
 
 typedef struct 
 {
@@ -20,38 +26,66 @@ typedef struct
 	count_battleship,
 	count_cruiser,
 	count_destroyer
-} player;
+} fleet; //Number of battleships
 
-square_types field1[8][8], field2[8][8];
-
-void print_field(square_types field[8][8], )
+typedef struct
 {
-	for (uint8_t i = 0u; i < 8; i++)
-		for (uint8_t j = 0u; j < 8; j++)
+	fleet ships_left;
+	square_type field[8][8];
+	uint8_t score;
+} players_field;
+
+
+game_mode mode;
+
+void print_field(square_type field[8][8])
+{
+	puts(" ABCDEFGH");
+	for (uint8_t i = 0; i < 8; i++)
+	{
+		printf("%hhu", i);
+		for (uint8_t j = 0; j < 8; j++)
 			switch (field[i][j])
 			{
-				case EMPTY:
-					putchar(' ');
-					break;
 				case SKELETON:
-					putchar('#');
+					putchar('X');
 					break;
 				case MISS:
 					putchar('*');
 					break;
 				default:
-					putchar();
+					putchar(' ');
 			}
+	}
 }
 
-void player_init(square_types field[8][8])
+void get_mode()// Player chooses mode
 {
-	puts("Input coordinats of ");
-	
+	char char_of_mode;
+mode_chose:
+	puts("Type 'p' to play with friend or type 'b' to play with bot: ");
+	char_of_mode = getchar();
+	putchar('\n');
+	switch (char_of_mode)
+	{
+		case 'p':
+			mode = two_players;
+			break;
+		case 'b':
+			mode = bot;
+			break;
+		default:
+			perror("Wrong character. Choose mode again");
+			goto mode_chose;
+	}
+}
+
+void get_arrangement(square_type field[8][8])
+{
 }
 
 int main(int args, char *argv[])
 {
-	
+	get_mode();	
 	return 0;
 }
